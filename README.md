@@ -1,4 +1,6 @@
 # Indented
+<img width="1440" height="807" alt="Screen Shot 2026-12-28 at 10 28 13 PM" src="https://github.com/user-attachments/assets/92d86da1-9142-4961-9967-eba6d4a2495f" />
+
 
 A community of learners building together and contributing to open source
 software globally.
@@ -21,7 +23,6 @@ This is a static HTML/CSS site.
 
 - Open `src/index.html` in a browser, or serve `src/` locally
 - Production build uses [Gulp](https://gulpjs.com/): `npm install && npm run build`
-
 ## Project Structure
 
 - `src/index.html` — page markup
