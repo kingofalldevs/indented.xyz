@@ -1,0 +1,52 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Node
+node_modules/
+packages/
+
+# Build output and archives
+archive/
+dist/
+src/dist/
+*.zip
+*.tgz
+
+# Package-manager lock files for nested packages
+dist/package-lock.json
+src/package-lock.json
+
+# Caches and coverage
+.cache/
+.eslintcache
+.nyc_output/
+coverage/
+.c8/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Tooling state
+.proxyai/
