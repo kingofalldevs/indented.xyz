@@ -96,6 +96,17 @@ gulp.task('copy:style', () => {
     .pipe(gulp.dest(`${dirs.dist}/css`));
 });
 
+gulp.task('copy:custom-style', () => {
+  return gulp
+    .src(`${dirs.src}/css/main.css`)
+    .pipe(
+      gulpRename({
+        basename: 'style',
+      }),
+    )
+    .pipe(gulp.dest(`${dirs.dist}/css`));
+});
+
 gulp.task('copy:misc', () =>
   gulp
     .src(
@@ -130,7 +141,13 @@ gulp.task('lint:js', () =>
 // ---------------------------------------------------------------------
 gulp.task(
   'copy',
-  gulp.series('copy:index.html', 'copy:license', 'copy:style', 'copy:misc'),
+  gulp.series(
+    'copy:index.html',
+    'copy:license',
+    'copy:style',
+    'copy:custom-style',
+    'copy:misc',
+  ),
 );
 
 gulp.task('build', gulp.series(gulp.parallel('clean', 'lint:js'), 'copy'));
