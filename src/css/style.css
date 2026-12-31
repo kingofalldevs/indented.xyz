@@ -9,12 +9,13 @@ body {
   position: fixed;
   right: 0;
   top: 0;
-  z-index: 10;
+  z-index: 20;
   background-color: #f3ede6;
 }
 
 .site-nav {
   align-items: center;
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
@@ -319,23 +320,97 @@ body {
   text-decoration: underline;
 }
 
-.docs-sidebar + .site-main {
+.docs-pager {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  position: fixed;
+  right: 0;
+  top: 5.5rem;
+  bottom: 0;
+  width: 14rem;
+}
+
+.docs-pager-link {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.docs-pager-link + .docs-pager-link {
+  margin-top: 0.75rem;
+}
+
+.docs-pager-link-next {
+  text-align: right;
+}
+
+.docs-pager-link:hover,
+.docs-pager-link:focus {
+  border-color: #222;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.docs-pager-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.docs-pager-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.docs-sidebar + .docs-pager + .site-main {
   margin-left: 16rem;
+  margin-right: 14rem;
   padding-left: 2rem;
+  padding-right: 2rem;
 }
 
 @media (max-width: 59.99em) {
-  .docs-sidebar {
+  .docs-sidebar,
+  .docs-pager {
     position: static;
     width: 100%;
-    border-right: 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
     padding: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
   }
 
-  .docs-sidebar + .site-main {
+  .docs-sidebar {
+    border-right: 0;
+  }
+
+  .docs-pager {
+    display: flex;
+    gap: 0.75rem;
+    border-bottom: 0;
+  }
+
+  .docs-pager-link {
+    flex: 1;
+  }
+
+  .docs-pager-link + .docs-pager-link {
+    margin-top: 0;
+  }
+
+  .docs-sidebar + .docs-pager + .site-main {
     margin-left: 0;
+    margin-right: 0;
     padding-left: 0;
+    padding-right: 0;
   }
 }
 
